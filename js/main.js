@@ -7,15 +7,19 @@
   const note = $('#note');
 
   // toolbar
-  const themes = ['orange', 'light', 'teal', 'yellow', 'blue', 'violet'];
+  const themes = ['orange', 'teal', 'yellow', 'blue', 'violet'];
   $('#b-theme').onclick = () => {
     const t = themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length];
     root.dataset.theme = t; save('theme', t);
   };
-  // until a theme is picked, follow the visitor's light or dark setting
+  const modeBtn = $('#b-mode');
+  const setMode = m => { root.dataset.mode = m; modeBtn.setAttribute('aria-pressed', m === 'light'); };
+  setMode(root.dataset.mode);
+  modeBtn.onclick = () => { setMode(root.dataset.mode === 'light' ? 'dark' : 'light'); save('mode', root.dataset.mode); };
+  // until a mode is picked, follow the visitor's light or dark setting
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-    let picked; try { picked = localStorage.getItem('cs-theme'); } catch {}
-    if (!picked) root.dataset.theme = e.matches ? 'light' : 'orange';
+    let picked; try { picked = localStorage.getItem('cs-mode'); } catch {}
+    if (!picked) setMode(e.matches ? 'light' : 'dark');
   });
   const size = d => {
     const v = Math.min(20, Math.max(13, parseInt(getComputedStyle(root).getPropertyValue('--size')) + d));
@@ -55,7 +59,7 @@
     if (r.height && (r.top < n.top || r.bottom > n.bottom)) nav.scrollTop += r.top - n.top - n.height / 3;
   }
   function track() {
-    const y = innerHeight * .3;
+    const y = Math.max(innerHeight * .3, 8 * parseFloat(getComputedStyle(root).fontSize));
     let lo = 0, hi = targets.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; targets[m].getBoundingClientRect().top <= y ? lo = m : hi = m - 1; }
     if (targets[lo] === current) return;
@@ -85,7 +89,7 @@
       if (!on) return t.removeAttribute('aria-current');
       t.setAttribute('aria-current', 'true');
       const strip = t.parentElement;
-      strip.scrollLeft = t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+      strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
     });
     targets = single() ? all.filter(el => view.contains(el)) : all;
   }
@@ -119,6 +123,8 @@
   syncView();
   const start = linked(location.hash) || all[0];
   activate(start.closest('.view'));
+  // tab widths change once the font arrives
+  document.fonts.ready.then(() => activate($('.view.active')));
   if (location.hash) start.scrollIntoView();
 
   let queued = false;
