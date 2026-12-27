@@ -43,6 +43,9 @@ svg{width:max(16px,1rem);height:max(16px,1rem);fill:var(--accent);shape-renderin
 #hits{padding-right:.75rem;font-size:.8rem;color:var(--muted);white-space:nowrap}
 #b-find{display:none}
 .site{display:flex;align-items:center;flex:none;padding:0 1rem;font-weight:700;font-style:italic}
+.tagline{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-right:1rem;font-size:.75rem;line-height:1.25;color:var(--muted)}
+.tagline span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+@media (max-width:767.98px),(min-width:992px) and (max-width:1099.98px){.tagline{display:none}}
 .tools{margin-left:auto;display:flex;align-items:center;min-width:0}
 .tools .icon{flex:0 1 var(--top);min-width:1rem}
 .aa{padding:0 .1rem;color:var(--bright);font-size:.85rem;white-space:nowrap}.aa span{font-size:1.25rem}
@@ -184,7 +187,7 @@ html[data-view=single]{--tabs:2.25rem;scroll-padding-top:calc(var(--top) + var(-
 @media (max-width:991.98px){
   .panel,#timeline{display:none}
   #search{display:none}#b-find{display:flex}
-  .finding #search{display:flex;flex:1;width:auto;border:0}.finding :is(.tools,.site){display:none}
+  .finding #search{display:flex;flex:1;width:auto;border:0}.finding :is(.tools,.site,.tagline){display:none}
   #contents{display:none;position:fixed;inset:var(--top) 0 var(--status);z-index:8;width:auto;height:auto;margin:0;background:rgb(var(--bg))}
   .toc-open #contents{display:flex}.toc-open{overflow:hidden}
   #b-close{display:flex}#b-toc{display:block}
