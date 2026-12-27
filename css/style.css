@@ -205,5 +205,5 @@ p.credit{display:none}
   .toc-open .site{display:none}
   .site{padding:0 .5rem}
 }
-@media (max-width:480px){#b-full{display:none}.bar small{display:block;margin:0;text-align:right}.bar span{text-align:right}.ver{font-size:0}.ver::after{content:"v.2";font-size:.85rem}}
+@media (max-width:480px){#b-full{display:none}.bar small{display:block;margin:0;text-align:right}.bar span{text-align:right}.ver{font-size:0}.ver a{display:none}.ver::after{content:"v.2";font-size:.85rem}}
 @media print{#loader,#top,#status,#contents,#timeline,.panel,#note{display:none!important}}
