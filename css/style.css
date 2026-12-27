@@ -1,8 +1,12 @@
 /* cybersynergetic — terminal reader layout, after retrochronic.com */
-@font-face{font-family:Iosevka;font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/iosevka-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Iosevka;font-display:swap;font-weight:400;font-style:italic;src:url(../fonts/iosevka-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:Iosevka;font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/iosevka-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Iosevka;font-display:swap;font-weight:700;font-style:italic;src:url(../fonts/iosevka-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/IosevkaCustom-Regular.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:400;font-style:oblique;src:url(../fonts/IosevkaCustom-Oblique.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/IosevkaCustom-Bold.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:700;font-style:oblique;src:url(../fonts/IosevkaCustom-BoldOblique.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/IosevkaExtra-Regular.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:400;font-style:oblique;src:url(../fonts/IosevkaExtra-Oblique.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/IosevkaExtra-Bold.woff2) format("woff2")}
+@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:700;font-style:oblique;src:url(../fonts/IosevkaExtra-BoldOblique.woff2) format("woff2")}
 
 :root{
   --rgb:232,117,79; --accent:rgb(var(--rgb)); --line:#4d271a; --line-hover:#9b4e35;
@@ -17,7 +21,7 @@ html[data-theme=violet]{--rgb:219,150,255;--line:#493255;--line-hover:#9264aa}
 
 *,::before,::after{box-sizing:border-box}
 html{font-size:var(--size);background:#000;scroll-padding-top:calc(var(--top) - 1px);scrollbar-color:var(--line) #000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:#000;color:var(--text);font-family:Iosevka,ui-monospace,Menlo,Consolas,monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#000;color:var(--text);font-family:"Iosevka Custom Web","Iosevka Extra",ui-monospace,Menlo,Consolas,monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,ol,blockquote,figure{margin:0;padding:0}
 a{color:var(--accent);text-decoration:none}
 button,input{font:inherit;color:var(--accent);background:none;border:0;border-radius:0;margin:0;padding:0}
