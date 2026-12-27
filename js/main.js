@@ -60,6 +60,15 @@
   const setMode = m => { root.dataset.mode = m; modeBtn.setAttribute('aria-pressed', m === 'light'); };
   setMode(root.dataset.mode);
   modeBtn.onclick = () => { setMode(root.dataset.mode === 'light' ? 'dark' : 'light'); save('mode', root.dataset.mode); };
+  // favicon follows the colour and theme (same drawing as img/favicon.svg)
+  const icon = $('link[rel=icon][type="image/svg+xml"]');
+  const syncIcon = () => {
+    const css = getComputedStyle(root), v = n => css.getPropertyValue(n).trim();
+    icon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="rgb(${v('--rgb')})"/><path fill="${v('--on')}" d="M29.85 45.9Q28.38 45.86 27.3 45.41Q26.21 44.96 25.47 44.22Q24.41 43.16 23.92 41.62Q23.43 40.09 23.22 38.45Q23.1 37.02 23.16 35.52Q23.22 34.03 23.34 32.72L23.51 31.49Q23.75 29.52 24.31 27.5Q24.86 25.47 25.8 23.71Q26.29 22.73 27.07 21.74Q27.85 20.76 28.75 20.02Q29.9 19.12 31.37 18.63Q32.84 18.14 34.69 18.18Q36.45 18.26 37.76 18.9Q39.07 19.53 39.93 20.6Q40.79 21.66 41.16 23.12Q41.52 24.57 41.4 26.21L51.84 26.25Q52.05 22.44 50.96 19.31Q49.88 16.17 47.75 13.88Q45.58 11.63 42.51 10.36Q39.44 9.09 35.63 9.01Q30.92 8.89 27.01 10.48Q23.1 12.08 20.19 15.03Q16.91 18.39 14.95 22.54Q12.98 26.7 12.41 31.49L12.29 32.76Q12.04 35.09 12.16 37.37Q12.29 39.64 12.78 41.69Q13.52 44.88 15.22 47.56Q16.91 50.24 19.45 52.09Q21.34 53.4 23.81 54.18Q26.29 54.95 29.32 54.99Q32.88 55.08 36.34 53.99Q39.8 52.91 42.63 50.82Q45.41 48.73 47.22 45.72Q49.02 42.71 49.22 38.94L38.82 39.02Q38.58 40.66 37.74 41.97Q36.9 43.28 35.71 44.14Q34.48 45.04 32.99 45.49Q31.49 45.94 29.85 45.9Z"/></svg>`);
+  };
+  $('link[rel=icon][type="image/png"]').remove(); // fallback for when scripts are off
+  new MutationObserver(syncIcon).observe(root, { attributeFilter: ['data-theme', 'data-mode'] });
+  syncIcon();
   const size = d => {
     const v = Math.min(20, Math.max(13, parseInt(getComputedStyle(root).getPropertyValue('--size')) + d));
     root.style.setProperty('--size', v + 'px'); save('size', v);
