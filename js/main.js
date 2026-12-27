@@ -7,7 +7,7 @@
   const note = $('#note');
 
   // toolbar
-  const themes = ['orange', 'teal', 'yellow', 'blue', 'violet'];
+  const themes = ['orange', 'light', 'teal', 'yellow', 'blue', 'violet'];
   $('#b-theme').onclick = () => {
     const t = themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length];
     root.dataset.theme = t; save('theme', t);
