@@ -161,6 +161,7 @@ html[data-view=single]{--tabs:2.25rem;scroll-padding-top:calc(var(--top) + var(-
 
 /* timeline */
 #timeline{width:var(--timeline);display:flex;flex-direction:column;font-size:.8rem;text-align:center;line-height:1.5}
+.from{display:block}
 .axis{position:relative;flex:1}
 .axis a{position:absolute;left:0;right:0;background:var(--line)}
 .axis a::after{content:"";position:absolute;inset:-3px 0}
