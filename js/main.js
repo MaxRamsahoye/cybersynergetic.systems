@@ -16,11 +16,6 @@
   const setMode = m => { root.dataset.mode = m; modeBtn.setAttribute('aria-pressed', m === 'light'); };
   setMode(root.dataset.mode);
   modeBtn.onclick = () => { setMode(root.dataset.mode === 'light' ? 'dark' : 'light'); save('mode', root.dataset.mode); };
-  // until a mode is picked, follow the visitor's light or dark setting
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-    let picked; try { picked = localStorage.getItem('cs-mode'); } catch {}
-    if (!picked) setMode(e.matches ? 'light' : 'dark');
-  });
   const size = d => {
     const v = Math.min(20, Math.max(13, parseInt(getComputedStyle(root).getPropertyValue('--size')) + d));
     root.style.setProperty('--size', v + 'px'); save('size', v);
