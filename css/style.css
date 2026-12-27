@@ -16,13 +16,7 @@ html[data-mode=light]{
   --text:rgba(28,18,13,.88); --bright:#1c120d; --muted:rgba(28,18,13,.68);
 }
 html[data-theme=teal]{--rgb:102,232,202;--line:#224d43;--line-hover:#449b87}
-html[data-theme=yellow]{--rgb:232,226,90;--line:#4d4b1e;--line-hover:#9b973c}
-html[data-theme=blue]{--rgb:95,199,245;--line:#204252;--line-hover:#3f85a3}
-html[data-theme=violet]{--rgb:219,150,255;--line:#493255;--line-hover:#9264aa}
 html[data-mode=light][data-theme=teal]{--rgb:0,103,84;--line:#b7d1c8;--line-hover:#6fa595}
-html[data-mode=light][data-theme=yellow]{--rgb:115,90,0;--line:#d8cda6;--line-hover:#ab9a55}
-html[data-mode=light][data-theme=blue]{--rgb:0,92,138;--line:#b5cddb;--line-hover:#6b9dba}
-html[data-mode=light][data-theme=violet]{--rgb:118,48,163;--line:#d5c0e0;--line-hover:#a67fbd}
 
 *,::before,::after{box-sizing:border-box}
 html{font-size:var(--size);background:rgb(var(--bg));scroll-padding-top:calc(var(--top) - 1px);scrollbar-color:var(--line) rgb(var(--bg));-webkit-text-size-adjust:100%;text-size-adjust:100%}

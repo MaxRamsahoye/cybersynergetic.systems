@@ -51,7 +51,7 @@
   } else loader.remove();
 
   // toolbar
-  const themes = ['orange', 'teal', 'yellow', 'blue', 'violet'];
+  const themes = ['orange', 'teal'];
   $('#b-theme').onclick = () => {
     const t = themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length];
     root.dataset.theme = t; save('theme', t);
