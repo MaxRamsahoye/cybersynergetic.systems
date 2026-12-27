@@ -6,10 +6,9 @@
 
   const note = $('#note');
 
-  // loading screen: the name decodes while fonts and cover load, then the screen breaks into pixels
+  // loading screen (the head script plays it on arriving at or refreshing the main URL): the name decodes while fonts and cover load, then the screen breaks into pixels
   const loader = $('#loader');
   if ('loading' in root.dataset) {
-    try { sessionStorage.setItem('cs-loaded', '1'); } catch {}
     const word = 'cybersynergetic', noise = '01<>/\\[]{}#%&*+=?', label = $('#loader b');
     const canvas = $('#loader canvas'), ctx = canvas.getContext('2d');
     const css = getComputedStyle(root), bg = `rgb(${css.getPropertyValue('--bg')})`, accent = `rgb(${css.getPropertyValue('--rgb')})`;
