@@ -4,6 +4,8 @@
   const save = (k, v) => { try { localStorage.setItem('cs-' + k, v); } catch {} };
   const wide = matchMedia('(min-width:992px)');
 
+  const note = $('#note');
+
   // toolbar
   const themes = ['orange', 'teal', 'yellow', 'blue', 'violet'];
   $('#b-theme').onclick = () => {
@@ -40,8 +42,8 @@
   // scroll position → contents rail and timeline
   const nav = $('#contents nav'), now = $('#now');
   const links = new Map($$('#contents a').map(a => [a.hash.slice(1), a]));
-  const targets = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
-  let current;
+  const all = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  let targets = all, current;
   function reveal() {
     if (!current) return;
     const a = links.get(current.id), r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
@@ -52,6 +54,7 @@
     let lo = 0, hi = targets.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; targets[m].getBoundingClientRect().top <= y ? lo = m : hi = m - 1; }
     if (targets[lo] === current) return;
+    note.hidden = true;
     if (current) { links.get(current.id).classList.remove('on'); links.get(current.id).removeAttribute('aria-current'); }
     current = targets[lo];
     const a = links.get(current.id);
@@ -61,6 +64,58 @@
     now.style.display = slice ? 'block' : 'none';
     if (slice) now.style.top = slice.style.top;
   }
+
+  // views: one category at a time, or all in line
+  const single = () => root.dataset.view === 'single';
+  const views = $$('.view'), tabs = $$('#tabs a'), rail = $$('#contents li');
+  rail.forEach(li => {
+    li.view = document.getElementById(li.firstElementChild.hash.slice(1)).closest('.view');
+  });
+  function activate(view) {
+    if (!view) return;
+    views.forEach(v => v.classList.toggle('active', v === view));
+    rail.forEach(li => li.classList.toggle('off', li.view !== view && !li.classList.contains('group') && li !== rail[0]));
+    tabs.forEach(t => {
+      const on = t.dataset.view === view.dataset.view;
+      if (!on) return t.removeAttribute('aria-current');
+      t.setAttribute('aria-current', 'true');
+      const strip = t.parentElement;
+      strip.scrollLeft = t.offsetLeft - strip.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+    });
+    targets = single() ? all.filter(el => view.contains(el)) : all;
+  }
+  $('#tabs').addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+  const linked = hash => document.getElementById(decodeURIComponent(hash.slice(1)) || 'cover');
+  // show the right view before the browser scrolls to the link's target
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const el = linked(a.hash);
+    if (el) { activate(el.closest('.view')); requestAnimationFrame(track); }
+  });
+  addEventListener('popstate', () => {
+    const el = linked(location.hash), view = el?.closest('.view');
+    if (single() && view && !view.classList.contains('active')) { activate(view); el.scrollIntoView(); }
+    requestAnimationFrame(track);
+  });
+  const linearBtn = $('#b-linear');
+  const syncView = () => linearBtn.setAttribute('aria-pressed', !single());
+  function toggleView() {
+    const el = current || all[0], top = el.getBoundingClientRect().top;
+    root.dataset.view = single() ? 'linear' : 'single';
+    save('view', root.dataset.view);
+    activate(el.closest('.view'));
+    scrollBy(0, el.getBoundingClientRect().top - top);
+    syncView(); track(); reveal();
+  }
+  linearBtn.onclick = toggleView;
+  syncView();
+  const start = linked(location.hash) || all[0];
+  activate(start.closest('.view'));
+  if (location.hash) start.scrollIntoView();
+
   let queued = false;
   addEventListener('scroll', () => {
     if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; track(); }); }
@@ -69,7 +124,6 @@
   track();
 
   // footnote previews
-  const note = $('#note');
   const showNote = a => {
     const li = document.getElementById(a.hash.slice(1));
     if (li) { note.innerHTML = `<b>${a.textContent}</b> ${li.innerHTML}`; note.hidden = false; }
@@ -105,12 +159,14 @@
     }
     if (canPaint && found.length) CSS.highlights.set('q', new Highlight(...found));
     items.forEach(([li, el]) => li.classList.toggle('miss', t.length > 1 && !inside.has(el)));
+    body.classList.toggle('searching', t.length > 1);
     hits.textContent = t.length > 1 ? String(found.length) : '';
   }
   function step(d) {
     if (!found.length) return;
     at = at < 0 && d < 0 ? found.length - 1 : (at + d + found.length) % found.length;
     const r = found[at];
+    if (single()) activate(r.startContainer.parentElement.closest('.view'));
     if (canPaint) { const h = new Highlight(r); h.priority = 1; CSS.highlights.set('q-now', h); }
     scrollTo({ top: scrollY + r.getBoundingClientRect().top - innerHeight * .4 });
     hits.textContent = `${at + 1}/${found.length}`;
@@ -124,6 +180,7 @@
   $('#b-find').onclick = () => body.classList.contains('finding') ? closeSearch() : (body.classList.add('finding'), q.focus());
   addEventListener('keydown', e => {
     if (e.key === '/' && e.target !== q) { e.preventDefault(); if (!wide.matches) body.classList.add('finding'); q.focus(); }
+    if (e.key.toLowerCase() === 'l' && e.target !== q && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) toggleView();
     if (e.key === 'Escape') { note.hidden = true; if (body.classList.contains('toc-open')) toc(false); if (e.target === q) closeSearch(); }
   });
 })();
