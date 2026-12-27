@@ -79,7 +79,6 @@
   const syncMark = () => markBtn.setAttribute('aria-pressed', root.dataset.mark !== 'false');
   markBtn.onclick = () => { root.dataset.mark = root.dataset.mark === 'false'; save('mark', root.dataset.mark); syncMark(); };
   syncMark();
-  $('#b-mail').onclick = () => { location.href = 'mailto:cybersynergetic@protonmail.com'; };
   const full = $('#b-full');
   if (!document.fullscreenEnabled) full.hidden = true, full.style.display = 'none';
   full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
@@ -157,18 +156,14 @@
     if (single() && view && !view.classList.contains('active')) { activate(view); el.scrollIntoView(); }
     requestAnimationFrame(track);
   });
-  const linearBtn = $('#b-linear');
-  const syncView = () => linearBtn.setAttribute('aria-pressed', !single());
   function toggleView() {
     const el = current || all[0], top = el.getBoundingClientRect().top;
     root.dataset.view = single() ? 'linear' : 'single';
     save('view', root.dataset.view);
     activate(el.closest('.view'));
     scrollBy(0, el.getBoundingClientRect().top - top);
-    syncView(); track(); reveal();
+    track(); reveal();
   }
-  linearBtn.onclick = toggleView;
-  syncView();
   const start = linked(location.hash) || all[0];
   activate(start.closest('.view'));
   // tab widths change once the font arrives
