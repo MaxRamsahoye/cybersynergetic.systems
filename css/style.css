@@ -1,12 +1,8 @@
 /* cybersynergetic — terminal reader layout, after retrochronic.com */
-@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/IosevkaCustom-Regular.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:400;font-style:oblique;src:url(../fonts/IosevkaCustom-Oblique.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/IosevkaCustom-Bold.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Custom Web";font-display:swap;font-weight:700;font-style:oblique;src:url(../fonts/IosevkaCustom-BoldOblique.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/IosevkaExtra-Regular.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:400;font-style:oblique;src:url(../fonts/IosevkaExtra-Oblique.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/IosevkaExtra-Bold.woff2) format("woff2")}
-@font-face{font-family:"Iosevka Extra";font-display:swap;font-weight:700;font-style:oblique;src:url(../fonts/IosevkaExtra-BoldOblique.woff2) format("woff2")}
+@font-face{font-family:"Roboto Mono";font-display:swap;font-weight:400;font-style:normal;src:url(../fonts/roboto-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Mono";font-display:swap;font-weight:400;font-style:italic;src:url(../fonts/roboto-mono-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Roboto Mono";font-display:swap;font-weight:700;font-style:normal;src:url(../fonts/roboto-mono-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Mono";font-display:swap;font-weight:700;font-style:italic;src:url(../fonts/roboto-mono-latin-700-italic.woff2) format("woff2")}
 
 :root{
   --rgb:232,117,79; --accent:rgb(var(--rgb)); --line:#4d271a; --line-hover:#9b4e35;
@@ -30,7 +26,7 @@ html[data-mode=light][data-theme=violet]{--rgb:118,48,163;--line:#d5c0e0;--line-
 
 *,::before,::after{box-sizing:border-box}
 html{font-size:var(--size);background:rgb(var(--bg));scroll-padding-top:calc(var(--top) - 1px);scrollbar-color:var(--line) rgb(var(--bg));-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:rgb(var(--bg));color:var(--text);font-family:"Iosevka Custom Web","Iosevka Extra",ui-monospace,Menlo,Consolas,monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{margin:0;background:rgb(var(--bg));color:var(--text);font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,ol,blockquote,figure{margin:0;padding:0}
 a{color:var(--accent);text-decoration:none}
 button,input{font:inherit;color:var(--accent);background:none;border:0;border-radius:0;margin:0;padding:0}
@@ -52,6 +48,7 @@ svg{width:max(16px,1rem);height:max(16px,1rem);fill:var(--accent);shape-renderin
 #q::-webkit-search-cancel-button{display:none}
 #hits{padding-right:.75rem;font-size:.8rem;color:var(--muted);white-space:nowrap}
 #b-find{display:none}
+.site{display:flex;align-items:center;flex:none;padding:0 1rem;font-weight:700;font-style:italic}
 .tools{margin-left:auto;display:flex;align-items:center;min-width:0}
 .tools .icon{flex:0 1 var(--top);min-width:1rem}
 .aa{padding:0 .1rem;color:var(--bright);font-size:.85rem;white-space:nowrap}.aa span{font-size:1.25rem}
@@ -83,7 +80,7 @@ main{flex:1;min-width:0}
 main section:not(#cover){padding-bottom:5rem}
 .bar{position:sticky;top:var(--top);z-index:5;background:rgba(var(--bg),.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:var(--border)}
 .bar a{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:var(--bar);max-width:50rem;margin:0 auto;padding:.4rem 1rem}
-.bar :is(h2,h3){font-size:1rem;line-height:1.2;font-weight:700;color:var(--accent)}
+.bar :is(h2,h3){min-width:0;overflow-wrap:anywhere;font-size:1rem;line-height:1.2;font-weight:700;color:var(--accent)}
 .bar span{color:var(--text);font-size:.85rem;white-space:nowrap}
 .bar small{margin-right:1.5ch;font-size:.8rem;color:var(--muted)}
 .cat>.bar{background:linear-gradient(rgba(var(--rgb),.16),rgba(var(--rgb),.16)),rgba(var(--bg),.6)}
@@ -150,6 +147,7 @@ html[data-view=single]{--tabs:2.25rem;scroll-padding-top:calc(var(--top) + var(-
 [data-mode=light] .art::before{mix-blend-mode:screen}
 #cover hgroup{width:100%;max-width:50rem;margin:0 auto;padding:.5rem 1rem}
 #cover h1{display:inline-block;margin-bottom:.25rem;font-size:clamp(1.9rem,9.5vw,2.5rem);line-height:1.2;font-style:italic;color:var(--on);background:rgba(var(--rgb),max(.75,var(--chip)))}
+#cover h1 a{color:inherit}
 #cover p{font-size:1.1rem;color:var(--bright);text-shadow:0 0 3px rgb(var(--bg))}
 .scroll{position:absolute;left:50%;bottom:calc(var(--status) + .75rem);transform:translateX(-50%);width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center}
 
@@ -177,10 +175,16 @@ html[data-view=single]{--tabs:2.25rem;scroll-padding-top:calc(var(--top) + var(-
 @media (max-width:991.98px){
   .panel,#timeline{display:none}
   #search{display:none}#b-find{display:flex}
-  .finding #search{display:flex;flex:1;width:auto;border:0}.finding .tools{display:none}
+  .finding #search{display:flex;flex:1;width:auto;border:0}.finding :is(.tools,.site){display:none}
   #contents{display:none;position:fixed;inset:var(--top) 0 var(--status);z-index:8;width:auto;height:auto;margin:0;background:rgb(var(--bg))}
   .toc-open #contents{display:flex}.toc-open{overflow:hidden}
   #b-close{display:flex}#b-toc{display:block}
+}
+@media (max-width:600px){
+  /* room for the site name: mail, highlights and text size move into the open contents */
+  body:not(.toc-open) :is(#b-mail,#b-mark,#b-minus,.aa,#b-plus){display:none}
+  .toc-open .site{display:none}
+  .site{padding:0 .5rem}
 }
 @media (max-width:480px){#b-full{display:none}.bar small{display:block;margin:0;text-align:right}.bar span{text-align:right}.ver{font-size:0}.ver::after{content:"v.5000";font-size:.85rem}}
 @media print{#top,#status,#contents,#timeline,.panel,#note{display:none!important}}
