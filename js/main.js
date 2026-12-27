@@ -12,6 +12,11 @@
     const t = themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length];
     root.dataset.theme = t; save('theme', t);
   };
+  // until a theme is picked, follow the visitor's light or dark setting
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    let picked; try { picked = localStorage.getItem('cs-theme'); } catch {}
+    if (!picked) root.dataset.theme = e.matches ? 'light' : 'orange';
+  });
   const size = d => {
     const v = Math.min(20, Math.max(13, parseInt(getComputedStyle(root).getPropertyValue('--size')) + d));
     root.style.setProperty('--size', v + 'px'); save('size', v);
