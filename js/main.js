@@ -6,6 +6,50 @@
 
   const note = $('#note');
 
+  // loading screen: the name decodes while fonts and cover load, then the screen breaks into pixels
+  const loader = $('#loader');
+  if ('loading' in root.dataset) {
+    try { sessionStorage.setItem('cs-loaded', '1'); } catch {}
+    const word = 'cybersynergetic', noise = '01<>/\\[]{}#%&*+=?', label = $('#loader b');
+    const canvas = $('#loader canvas'), ctx = canvas.getContext('2d');
+    const css = getComputedStyle(root), bg = `rgb(${css.getPropertyValue('--bg')})`, accent = `rgb(${css.getPropertyValue('--rgb')})`;
+    const cell = Math.max(16, Math.round(innerWidth / 60));
+    const cols = canvas.width = Math.ceil(innerWidth / cell), rows = canvas.height = Math.ceil(innerHeight / cell);
+    canvas.style.cssText = `width:${cols * cell}px;height:${rows * cell}px`;
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, cols, rows);
+    loader.classList.add('ready');
+    const cover = new Image(); cover.src = 'img/cover.png';
+    let loaded = false, skip = false, out = 0;
+    Promise.all([document.fonts.ready, cover.decode().catch(() => {})]).then(() => { loaded = true; });
+    const end = () => { delete root.dataset.loading; loader.remove(); removeEventListener('keydown', hurry); };
+    const hurry = () => { skip = true; };
+    loader.onclick = hurry; addEventListener('keydown', hurry);
+    // each pixel gets a moment to go: random, but spreading from the centre
+    const cells = Array.from({ length: cols * rows }, (_, i) => {
+      const x = i % cols, y = i / cols | 0;
+      return { x, y, t: Math.random() * 300 + 300 * Math.hypot(x / cols - .5, y / rows - .5) };
+    });
+    const t0 = performance.now();
+    const frame = now => {
+      if (!out) {
+        // hold at 90% until everything has arrived, for 3 seconds at most
+        const t = now - t0, p = Math.min(1, t / 1100, loaded || t > 3000 ? 1 : .9), fixed = Math.floor(p * word.length);
+        label.textContent = word.slice(0, fixed) + (fixed < word.length ? noise[Math.random() * noise.length | 0] : '');
+        loader.style.setProperty('--p', Math.round(p * 100) + '%');
+        if (p === 1 && t > 1250 || skip) { out = now; loader.classList.add('out'); }
+      } else {
+        const t = now - out;
+        for (const c of cells) {
+          if (t > c.t + 90) ctx.clearRect(c.x, c.y, 1, 1);
+          else if (t > c.t) { ctx.fillStyle = accent; ctx.fillRect(c.x, c.y, 1, 1); }
+        }
+        if (t > 620) return end();
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  } else loader.remove();
+
   // toolbar
   const themes = ['orange', 'teal', 'yellow', 'blue', 'violet'];
   $('#b-theme').onclick = () => {
@@ -186,7 +230,9 @@
   $('#b-find').onclick = () => body.classList.contains('finding') ? closeSearch() : (body.classList.add('finding'), q.focus());
   addEventListener('keydown', e => {
     if (e.key === '/' && e.target !== q) { e.preventDefault(); if (!wide.matches) body.classList.add('finding'); q.focus(); }
-    if (e.key.toLowerCase() === 'l' && e.target !== q && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) toggleView();
+    // l: linear view, t: light/dark theme, c: colour
+    const press = { l: toggleView, t: () => modeBtn.click(), c: () => $('#b-theme').click() }[e.key.toLowerCase()];
+    if (press && e.target !== q && !('loading' in root.dataset) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) press();
     if (e.key === 'Escape') { note.hidden = true; if (body.classList.contains('toc-open')) toc(false); if (e.target === q) closeSearch(); }
   });
 })();
