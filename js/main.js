@@ -134,7 +134,7 @@
       const on = t.dataset.view === view.dataset.view;
       if (!on) return t.removeAttribute('aria-current');
       t.setAttribute('aria-current', 'true');
-      const strip = t.parentElement;
+      const strip = $('#tabs');
       strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
     });
     targets = single() ? all.filter(el => view.contains(el)) : all;
